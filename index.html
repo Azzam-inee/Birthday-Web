@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday ❤️</title>
+
+<style>
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+margin:0;
+font-family:Arial;
+background:
+url("https://www.transparenttextures.com/patterns/hearts.png"),
+linear-gradient(135deg,#ff9a9e,#fad0c4);
+color:white;
+text-align:center;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 30px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(10px);
+box-sizing:border-box;
+z-index:1000;
+}
+
+.navbar ul{
+display:flex;
+list-style:none;
+margin:0;
+padding:0;
+gap:25px;
+}
+
+.navbar ul li a{
+text-decoration:none;
+color:white;
+font-weight:bold;
+font-size:18px;
+transition:0.3s;
+}
+
+.navbar ul li a:hover{
+color:#ff4d6d;
+}
+
+/* SECTION */
+
+section{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:100px 20px;
+}
+
+/* TEXT */
+
+p{
+font-size:20px;
+max-width:600px;
+margin:20px auto;
+line-height:1.6;
+}
+
+/* BUTTON */
+
+button{
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:25px;
+background:white;
+color:#ff4d6d;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* PESAN */
+
+#pesan{
+display:none;
+margin-top:20px;
+font-size:20px;
+max-width:600px;
+min-height:120px;
+}
+
+/* CURSOR KEDIP */
+
+.cursor{
+display:inline-block;
+width:3px;
+background:white;
+margin-left:5px;
+animation:blink 1s infinite;
+}
+
+@keyframes blink{
+0%{opacity:1;}
+50%{opacity:0;}
+100%{opacity:1;}
+}
+
+/* FOTO UTAMA */
+
+.foto{
+width:220px;
+height:220px;
+border-radius:50%;
+object-fit:cover;
+margin-top:20px;
+box-shadow:0 0 20px rgba(255,255,255,0.6);
+}
+
+/* NOTE LAGU */
+
+.note-lagu{
+margin-top:20px;
+font-size:16px;
+opacity:0.9;
+font-style:italic;
+}
+
+/* GALLERY */
+
+.gallery{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+max-width:900px;
+margin:auto;
+}
+
+.gallery img{
+width:250px;
+height:auto;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+transition:0.5s;
+opacity:0;
+transform:translateY(30px);
+}
+
+.gallery img.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.gallery img:hover{
+transform:scale(1.08);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+<div>❤️</div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#message">Message</a></li>
+</ul>
+</nav>
+
+<!-- HOME -->
+
+<section id="home">
+
+<h1>Selamat Ulang Tahun ❤️</h1>
+
+<img src="isaa.jpeg" class="foto">
+
+<p>
+Hari ini adalah hari yang spesial,
+karena seseorang yang spesial di hidupku dilahirkan.
+</p>
+
+<button onclick="tampilPesan()">Klik untuk pesan spesial 🎁</button>
+
+<div id="pesan">
+<span id="typing"></span><span class="cursor"></span>
+</div>
+
+<br>
+
+<button onclick="playMusic()">Putar Lagu 🎵</button>
+
+<div class="note-lagu">
+btw ini lagu pertamaku ketika mengenal kamu :)
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<h1>About You</h1>
+
+<p>
+Ada seseorang yang membuat hariku terasa lebih indah.
+Senyumnya sederhana, tapi mampu membuat dunia terasa lebih hangat.
+
+Hari ini adalah hari spesialmu,
+dan aku hanya ingin mengatakan bahwa kehadiranmu
+sangat berarti bagiku.
+</p>
+
+</section>
+
+<!-- MESSAGE -->
+
+<section id="message">
+
+<h1>Pesan Untukmu</h1>
+
+<p>
+Semoga setiap impianmu perlahan menjadi nyata.
+Semoga setiap langkahmu selalu dipenuhi kebahagiaan.
+
+Terima kasih sudah hadir di dunia ini,
+karena tanpa kamu,
+mungkin dunia tidak akan seindah sekarang.
+</p>
+
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+<h1>Gallery</h1>
+
+<div class="gallery">
+
+<img src="foto1.jpeg">
+<img src="foto3.jpeg">
+<img src="foto2.jpeg">
+<img src="foto4.jpeg">
+<img src="foto5.jpeg">
+<img src="foto6.jpeg">
+
+</div>
+
+<p>
+Terimakasih sudah mau menerimaku, maaf aku belum bisa memberikan kenangan yang indah :D
+</p>
+
+<p>
+From : zaza
+</p>
+
+</section>
+
+<!-- AUDIO -->
+
+<audio id="music" loop>
+<source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* TYPING EFFECT */
+
+function tampilPesan(){
+
+document.getElementById("pesan").style.display="block";
+
+let text = `
+Semoga setiap langkahmu dipenuhi kebahagiaan,
+setiap harimu dipenuhi senyuman,
+dan semoga aku selalu bisa menjadi bagian dari cerita indahmu.
+
+Happy Birthday 🎂
+Kamu adalah seseorang yang sangat berarti bagiku. ❤️
+`;
+
+let i = 0;
+let speed = 40;
+
+function typing(){
+
+if(i < text.length){
+document.getElementById("typing").innerHTML += text.charAt(i);
+i++;
+setTimeout(typing,speed);
+}
+
+}
+
+typing();
+
+}
+
+/* MUSIC */
+
+function playMusic(){
+document.getElementById("music").play();
+}
+
+/* AUTO MUSIC WHEN CLICK PAGE */
+
+document.body.addEventListener("click", function(){
+document.getElementById("music").play();
+},{once:true});
+
+/* GALLERY ANIMATION */
+
+let images = document.querySelectorAll(".gallery img");
+
+window.addEventListener("scroll",()=>{
+
+images.forEach(img=>{
+
+let position = img.getBoundingClientRect().top;
+let screen = window.innerHeight;
+
+if(position < screen - 100){
+img.classList.add("show");
+}
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
